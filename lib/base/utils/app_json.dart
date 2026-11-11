@@ -21,15 +21,31 @@ List<Map<String, dynamic>> ticketList = [
 
 List<Map<String, dynamic>> hotelList = [
   {
-    'image': AppMedia.hotelRoom,
+    'image': AppMedia.london,
     'place': 'Open Space',
     'destination': 'London',
     'price': 25,
+    'info': 'Big Ben, the Thames and Hyde Park nearby.',
   },
   {
-    'image': AppMedia.hotelRoom,
+    'image': AppMedia.shanghai,
     'place': 'Global Will',
-    'destination': 'London',
+    'destination': 'Shanghai',
     'price': 40,
+    'info': 'Skyline views of the Bund and Pudong.',
+  },
+  {
+    'image': AppMedia.newYork,
+    'place': 'City Lights',
+    'destination': 'New York',
+    'price': 55,
+    'info': 'Times Square and Central Park at your door.',
+  },
+  {
+    'image': AppMedia.dubai,
+    'place': 'Tallest Building',
+    'destination': 'Dubai',
+    'price': 68,
+    'info': 'Stay beside Burj Khalifa and Dubai Mall.',
   },
 ];

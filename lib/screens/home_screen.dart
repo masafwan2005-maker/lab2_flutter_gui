@@ -4,6 +4,7 @@ import 'package:lab2_flutter_gui/base/res/media.dart';
 import 'package:lab2_flutter_gui/base/res/styles/app_styles.dart';
 import 'package:lab2_flutter_gui/base/utils/app_json.dart';
 import 'package:lab2_flutter_gui/base/widgets/app_double_text.dart';
+import 'package:lab2_flutter_gui/base/widgets/hotel_view.dart';
 import 'package:lab2_flutter_gui/base/widgets/ticket_view.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -77,30 +78,20 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Hotel photos from AppMedia so an asset image is visible on screen.
+                const AppDoubleText(
+                  bigText: 'Hotels',
+                  smallText: 'View all',
+                ),
+                const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: hotelList
-                        .map(
-                          (hotel) => Container(
-                            margin: const EdgeInsets.only(right: 16),
-                            width: 150,
-                            height: 100,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              image: DecorationImage(
-                                image: AssetImage(hotel['image']),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        )
+                        .map((hotel) => HotelView(hotel: hotel))
                         .toList(),
                   ),
                 ),
-                const SizedBox(height: 12),
-                Image.asset(AppMedia.planeSet, height: 80),
+                const SizedBox(height: 20),
               ],
             ),
           ),
