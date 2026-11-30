@@ -17,6 +17,14 @@ List<Map<String, dynamic>> ticketList = [
     'departure_time': '09:00 AM',
     'number': 45,
   },
+  {
+    'from': {'code': 'DXB', 'name': 'Dubai'},
+    'to': {'code': 'PAR', 'name': 'Paris'},
+    'flying_time': '7H 15M',
+    'date': '22 MAY',
+    'departure_time': '11:30 PM',
+    'number': 67,
+  },
 ];
 
 List<Map<String, dynamic>> hotelList = [

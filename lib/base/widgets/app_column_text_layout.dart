@@ -5,12 +5,14 @@ class AppColumnTextLayout extends StatelessWidget {
   final String topText;
   final String bottomText;
   final CrossAxisAlignment alignment;
+  final bool isColor;
 
   const AppColumnTextLayout({
     super.key,
     required this.topText,
     required this.bottomText,
     required this.alignment,
+    this.isColor = false,
   });
 
   @override
@@ -20,12 +22,16 @@ class AppColumnTextLayout extends StatelessWidget {
       children: [
         Text(
           topText,
-          style: AppStyles.headlineStyle3.copyWith(color: Colors.white),
+          style: isColor
+              ? AppStyles.headlineStyle3
+              : AppStyles.headlineStyle3.copyWith(color: Colors.white),
         ),
         const SizedBox(height: 5),
         Text(
           bottomText,
-          style: AppStyles.headlineStyle4.copyWith(color: Colors.white),
+          style: isColor
+              ? AppStyles.headlineStyle4
+              : AppStyles.headlineStyle4.copyWith(color: Colors.white),
         ),
       ],
     );

@@ -7,23 +7,41 @@ import 'package:lab2_flutter_gui/base/widgets/big_dot.dart';
 
 class TicketView extends StatelessWidget {
   final Map<String, dynamic> ticket;
+  final bool isColor;
+  final bool isUpcoming;
+  final bool wholeScreen;
 
-  const TicketView({super.key, required this.ticket});
+  const TicketView({
+    super.key,
+    required this.ticket,
+    this.isColor = false,
+    this.isUpcoming = true,
+    this.wholeScreen = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final primary = isColor
+        ? Colors.white
+        : (isUpcoming ? AppStyles.ticketBlue : AppStyles.primaryColor);
+    final secondary = isColor
+        ? Colors.white
+        : (isUpcoming ? AppStyles.ticketOrange : const Color(0xFF8D8D8D));
+    final textColor = isColor ? AppStyles.textColor : Colors.white;
+    final dashColor = isColor ? Colors.grey.shade400 : Colors.white;
 
-    return SizedBox(
-      width: size.width * 0.85,
-      child: Container(
-        margin: const EdgeInsets.only(right: 16),
-        child: Column(
+    return Container(
+      width: isColor
+          ? null
+          : (wholeScreen ? double.infinity : size.width * 0.85),
+      margin: EdgeInsets.only(right: (isColor || wholeScreen) ? 0 : 16),
+      child: Column(
           children: [
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppStyles.ticketBlue,
+                color: primary,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(21),
                   topRight: Radius.circular(21),
@@ -35,35 +53,38 @@ class TicketView extends StatelessWidget {
                     children: [
                       Text(
                         ticket['from']['code'],
-                        style: AppStyles.headlineStyle3.copyWith(color: Colors.white),
+                        style: AppStyles.headlineStyle3.copyWith(color: textColor),
                       ),
                       const Spacer(),
-                      const BigDot(),
+                      BigDot(color: isColor ? AppStyles.ticketBlue : Colors.white),
                       Expanded(
                         child: Stack(
                           children: [
-                            const SizedBox(
+                            SizedBox(
                               height: 24,
-                              child: AppLayoutBuilderWidget(randomDivider: 6),
+                              child: AppLayoutBuilderWidget(
+                                randomDivider: 6,
+                                color: dashColor,
+                              ),
                             ),
                             Center(
                               // 1.57 rad ≈ 90° so the plane icon points along the route.
                               child: Transform.rotate(
                                 angle: 1.57,
-                                child: const Icon(
+                                child: Icon(
                                   Icons.local_airport_rounded,
-                                  color: Colors.white,
+                                  color: textColor,
                                 ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const BigDot(),
+                      BigDot(color: isColor ? AppStyles.ticketBlue : Colors.white),
                       const Spacer(),
                       Text(
                         ticket['to']['code'],
-                        style: AppStyles.headlineStyle3.copyWith(color: Colors.white),
+                        style: AppStyles.headlineStyle3.copyWith(color: textColor),
                       ),
                     ],
                   ),
@@ -74,13 +95,13 @@ class TicketView extends StatelessWidget {
                         width: 100,
                         child: Text(
                           ticket['from']['name'],
-                          style: AppStyles.headlineStyle4.copyWith(color: Colors.white),
+                          style: AppStyles.headlineStyle4.copyWith(color: textColor),
                         ),
                       ),
                       const Spacer(),
                       Text(
                         ticket['flying_time'],
-                        style: AppStyles.headlineStyle4.copyWith(color: Colors.white),
+                        style: AppStyles.headlineStyle4.copyWith(color: textColor),
                       ),
                       const Spacer(),
                       SizedBox(
@@ -88,7 +109,7 @@ class TicketView extends StatelessWidget {
                         child: Text(
                           ticket['to']['name'],
                           textAlign: TextAlign.end,
-                          style: AppStyles.headlineStyle4.copyWith(color: Colors.white),
+                          style: AppStyles.headlineStyle4.copyWith(color: textColor),
                         ),
                       ),
                     ],
@@ -97,19 +118,25 @@ class TicketView extends StatelessWidget {
               ),
             ),
             Container(
-              color: AppStyles.ticketOrange,
-              child: const Row(
+              color: secondary,
+              child: Row(
                 children: [
-                  BigCircle(isRight: false),
-                  Expanded(child: AppLayoutBuilderWidget(randomDivider: 16, width: 6)),
-                  BigCircle(isRight: true),
+                  BigCircle(isRight: false, color: isColor ? AppStyles.bgColor : Colors.white),
+                  Expanded(
+                    child: AppLayoutBuilderWidget(
+                      randomDivider: 16,
+                      width: 6,
+                      color: dashColor,
+                    ),
+                  ),
+                  BigCircle(isRight: true, color: isColor ? AppStyles.bgColor : Colors.white),
                 ],
               ),
             ),
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppStyles.ticketOrange,
+                color: secondary,
                 borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(21),
                   bottomRight: Radius.circular(21),
@@ -122,23 +149,25 @@ class TicketView extends StatelessWidget {
                     topText: ticket['date'],
                     bottomText: 'Date',
                     alignment: CrossAxisAlignment.start,
+                    isColor: isColor,
                   ),
                   AppColumnTextLayout(
                     topText: ticket['departure_time'],
                     bottomText: 'Departure time',
                     alignment: CrossAxisAlignment.center,
+                    isColor: isColor,
                   ),
                   AppColumnTextLayout(
                     topText: ticket['number'].toString(),
                     bottomText: 'Number',
                     alignment: CrossAxisAlignment.end,
+                    isColor: isColor,
                   ),
                 ],
               ),
             ),
           ],
         ),
-      ),
     );
   }
 }

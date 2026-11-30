@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lab2_flutter_gui/base/res/media.dart';
 import 'package:lab2_flutter_gui/base/res/styles/app_styles.dart';
 import 'package:lab2_flutter_gui/base/utils/app_json.dart';
+import 'package:lab2_flutter_gui/base/utils/app_routes.dart';
 import 'package:lab2_flutter_gui/base/widgets/app_double_text.dart';
 import 'package:lab2_flutter_gui/base/widgets/hotel_view.dart';
 import 'package:lab2_flutter_gui/base/widgets/ticket_view.dart';
@@ -64,31 +65,57 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 40),
-                const AppDoubleText(
+                AppDoubleText(
                   bigText: 'Upcoming Flights',
                   smallText: 'View all',
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.allTickets);
+                  },
                 ),
                 const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: ticketList
-                        .map((singleTicket) => TicketView(ticket: singleTicket))
-                        .toList(),
+                    children: ticketList.take(2).map((ticket) {
+                      final index = ticketList.indexOf(ticket);
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.ticketScreen,
+                            arguments: {'index': index},
+                          );
+                        },
+                        child: TicketView(ticket: ticket),
+                      );
+                    }).toList(),
                   ),
                 ),
                 const SizedBox(height: 20),
-                const AppDoubleText(
+                AppDoubleText(
                   bigText: 'Hotels',
                   smallText: 'View all',
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.hotelGrid);
+                  },
                 ),
                 const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: hotelList
-                        .map((hotel) => HotelView(hotel: hotel))
-                        .toList(),
+                    children: [
+                      for (var i = 0; i < hotelList.length; i++)
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.hotelDetail,
+                              arguments: {'index': i},
+                            );
+                          },
+                          child: HotelView(hotel: hotelList[i]),
+                        ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 20),
